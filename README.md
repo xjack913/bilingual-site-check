@@ -44,3 +44,25 @@ Exit codes: **0** passes, **1** means a page check failed, **2** means invalid s
 This checks source HTML in the generated directory, not JavaScript-rendered output, CSS, redirects, HTTP headers, sitemaps, cross-domain locales, or multilingual routing with more than two languages. It is not a general-purpose HTML, accessibility, or SEO validator.
 
 The repository contains standalone code, synthetic examples, and tests only. It does not contain XJack.tw's site content or deployment settings. No open-source license has been applied to this private draft yet.
+
+## Three or more locales (or two explicit prefixes)
+
+For builds that put each language under its own URL, configure `locales` instead of `primary`/`secondary`. A locale's output path, document `<html lang>`, and `hreflang` label can differ. For example:
+
+```json
+{
+  "origin": "https://example.test",
+  "locales": [
+    {"prefix": "/zh-tw/", "html_lang": "zh-Hant-TW", "hreflang": "zh-Hant"},
+    {"prefix": "/en/", "html_lang": "en", "hreflang": "en", "flag_unmarked_cjk": true},
+    {"prefix": "/ja/", "html_lang": "ja", "hreflang": "ja"}
+  ],
+  "language_chooser": "en",
+  "x_default": "/",
+  "exclude": ["/404.html", "/get/"]
+}
+```
+
+The directory layout must mirror the published URLs. Every translated route must exist under each configured prefix with the same relative route. Each page is expected to have a self-canonical, matching `og:url` if present, and exactly one alternate to each language (including itself). A root language chooser must list the localized home pages. Use a lower-case configured `hreflang` value for a fixed default locale (e.g. `"en"`), or omit `x_default` when the site does not emit it. CJK detection is opt-in per locale; mark intentionally multilingual fragments with an appropriate `lang`. Language-dependent slugs and original-article canonical overrides are not supported in this profile. Keep using the original profile for bilingual sites using the original-article exception.
+
+The checker only reads generated HTML. It doesn't crawl, deploy, validate image availability, or determine whether a translation is accurate.

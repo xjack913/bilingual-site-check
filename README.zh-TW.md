@@ -26,3 +26,9 @@ python3 -m unittest discover -s tests -v
 
 只含獨立程式、合成範例與測試，未包含官網內容、圖片、品牌素材或部署設定。未指定開源授權，未發布。
 
+
+## 多語系或兩種語言各有網址前綴
+
+以 `locales` 取代 `primary`／`secondary`；詳見英文 README 的完整 JSON 範例。每種語言可分別指定 `prefix`（例如 `/zh-tw/`）、`html_lang`（`zh-Hant-TW`）、`hreflang`（`zh-Hant`）。工具核對同一路徑在各語系是否齊全、canonical 是否指向自己、og:url（若有）是否一致，以及各頁是否互相列出正確語系連結。
+
+根頁若是語言選擇頁，可用 `language_chooser` 指定其 HTML 語言（例如 `en`），並用 `"x_default": "/"` 檢查預設連結。也可把 `x_default` 設成某個語系代碼的小寫，或不設定。各語系可選用 `flag_unmarked_cjk`，它只提示沒標記語言的中日韓文字，不判斷翻譯品質。多語系模式目前要求各語系使用相同的相對路徑；各語系自訂 slug、原文文章 canonical 例外不在此模式支援範圍內。工具只讀建置產物，不發網路請求或部署。
