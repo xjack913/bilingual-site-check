@@ -1,0 +1,13 @@
+{
+  "origin": "https://example.test",
+  "primary": {
+    "lang": "zh-Hant-TW"
+  },
+  "secondary": {
+    "lang": "en",
+    "prefix": "/en/"
+  },
+  "require_x_default": true,
+  "flag_unmarked_cjk": true
+}
+
